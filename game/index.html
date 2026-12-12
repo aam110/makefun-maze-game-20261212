@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern Districts — 5 Districts, 12 Named Gates, 9 Brass Keys, 3 Wardens</title>
+<link rel="icon" href="data:,🏮">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="boardWrap">
+    <canvas id="board" width="864" height="480" aria-label="Lantern Districts maze city"></canvas>
+    <div id="banner"></div>
+  </section>
+  <aside id="hud">
+    <header>
+      <h1>🏮 LANTERN DISTRICTS</h1>
+      <p>5 districts · 12 named gates · 9 brass keys · 3 wardens · 1 dawn deadline</p>
+    </header>
+    <div id="runbar">
+      <div><span>⏱ TIME</span><b id="time">0:00.0</b><small id="par">par 1:20</small></div>
+      <div><span>👣 STEPS</span><b id="steps">0</b><small id="bestSteps">best —</small></div>
+      <div><span>🗝 KEYS</span><b id="keys">0/2</b><small>gate needs all</small></div>
+      <div><span>⭐ STARS</span><b id="stars">☆☆☆</b><small id="score">score 0</small></div>
+    </div>
+    <div id="objective"></div>
+    <div id="mapRow">
+      <div>
+        <h2>🗺 CITY MAP — fills as you walk <span id="mapPct">0%</span></h2>
+        <canvas id="minimap" width="216" height="92"></canvas>
+        <div id="compass">🧭 Compass: exit NE · 24 streets away</div>
+      </div>
+      <div id="legend">
+        <h2>LEGEND</h2>
+        <p><i class="sw you"></i>You, the courier</p>
+        <p><i class="sw exit"></i>Dawn Gate exit</p>
+        <p><i class="sw key"></i>Brass key</p>
+        <p><i class="sw warden"></i>Warden cone</p>
+        <p><i class="sw flood"></i>Flooded street</p>
+        <p><i class="sw ghost"></i>Best-run ghost</p>
+        <p><i class="sw trail"></i>Your route trail</p>
+      </div>
+    </div>
+    <div id="meters">
+      <label>Warden alert <meter id="alert" min="0" max="100" value="12"></meter><b id="alertTxt">12%</b></label>
+      <label>Dawn flood <meter id="flood" min="0" max="100" value="20"></meter><b id="floodTxt">20%</b></label>
+      <label>Lantern oil <meter id="oil" min="0" max="100" value="86"></meter><b id="oilTxt">86%</b></label>
+    </div>
+    <nav id="levels" aria-label="Level select"></nav>
+    <div id="gadgets">
+      <button id="btnChalk">🖍 Chalk ×3 <small>C</small></button>
+      <button id="btnBell">🔔 Decoy bell ×2 <small>B</small></button>
+      <button id="btnOil">🛢 Lantern oil ×2 <small>O</small></button>
+      <button id="btnRestart">↻ Restart <small>R</small></button>
+    </div>
+    <footer>Move: WASD / arrows / click a street · P pause · R restart · Wardens send you back to the shrine.</footer>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
